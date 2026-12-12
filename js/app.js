@@ -114,10 +114,17 @@
     });
   })();
 
-  /* ---------- Do góry ---------- */
-  $('#to-top').addEventListener('click', function () {
+  /* ---------- Do góry (pływający przycisk nad dolnym paskiem) ---------- */
+  var toTop = $('#to-top');
+  toTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+  // pokazuj dopiero po przewinięciu ekranu, na samej górze tylko by zasłaniał treść
+  function updateToTop() {
+    toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6);
+  }
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
 
   /* ---------- Gdzie jestem (scrollspy) ---------- */
   var where = $('#where');
@@ -339,19 +346,6 @@
     if (document.activeElement === searchInput) searchInput.blur();
   }, { passive: true });
 
-  /* ---------- Komunikat (toast) ---------- */
-  var toast = $('#toast');
-  var toastTimer;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.hidden = false;
-    toast.classList.remove('is-out');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.add('is-out');
-      toastTimer = setTimeout(function () { toast.hidden = true; }, 250);
-    }, 2200);
-  }
 
   /* ---------- Filtr manewrów wg formy ---------- */
   var chips = $$('.form-filter .chip');
@@ -400,7 +394,6 @@
     var setUi = function () {
       var on = !!wakeLock;
       wakeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      wakeBtn.setAttribute('aria-label', on ? 'Ekran nie wygasa – wyłącz' : 'Nie wygaszaj ekranu');
     };
     var acquire = function () {
       return navigator.wakeLock.request('screen').then(function (lock) {
@@ -413,12 +406,9 @@
       if (wakeLock) {
         wantWake = false;
         wakeLock.release();
-        showToast('Ekran może znów wygasać');
       } else {
         wantWake = true;
-        acquire().then(function () {
-          showToast(wakeLock ? 'Ekran nie zgaśnie, dopóki strona jest otwarta' : 'Nie udało się włączyć blokady ekranu');
-        });
+        acquire();
       }
     });
     // Blokada zwalnia się po zminimalizowaniu – przywróć po powrocie

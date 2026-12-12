@@ -24,6 +24,8 @@
 
   --topbar-h: 56px;
   --bottombar-h: 60px;
+  --bb-pad-x: 10px;
+  --bb-pad-y: 8px;
   --kb: 0px; /* wysokość klawiatury ekranowej (iOS), ustawiana w JS */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
@@ -105,13 +107,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .wake-btn {
   flex: none;
-  display: inline-grid; place-items: center;
-  width: 40px; height: 40px; padding: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 12px 0 10px;
   background: transparent; color: var(--text-soft);
   border: 1px solid var(--line-3); border-radius: 3px;
+  font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
 }
-.wake-btn svg { width: 18px; height: 18px; }
+.wake-btn svg { flex: none; width: 18px; height: 18px; }
+.wake-btn .wake-screen { fill: none; stroke: none; }
+.wake-btn[aria-pressed="true"] .wake-screen { fill: currentColor; opacity: 0.35; }
 .wake-btn[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: rgba(197, 160, 89, 0.08); }
 
 .search { position: relative; }
@@ -596,30 +602,13 @@ body.dialog-open { overflow: hidden; }
 }
 .flash { animation: flash 1.8s ease-out; border-radius: 3px; }
 
-/* ---------- Komunikat ---------- */
-
-.toast {
-  position: fixed; left: 50%; z-index: 70;
-  bottom: calc(var(--bottombar-h) + var(--safe-b) + 12px);
-  transform: translateX(-50%);
-  width: max-content; max-width: calc(100% - 32px);
-  padding: 10px 14px;
-  background: var(--panel-2);
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  color: var(--text);
-  font-size: 12px; line-height: 1.4;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-  transition: opacity 0.25s;
-}
-.toast.is-out { opacity: 0; }
 
 /* ---------- Dolny pasek ---------- */
 
 .bottombar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   height: calc(var(--bottombar-h) + var(--safe-b));
-  padding: 8px 10px calc(8px + var(--safe-b));
+  padding: var(--bb-pad-y) var(--bb-pad-x) calc(var(--bb-pad-y) + var(--safe-b));
   display: flex; align-items: center; gap: 8px;
   background: rgba(0, 0, 0, 0.95);
   border-top: 1px solid var(--line-2);
@@ -636,6 +625,21 @@ body.dialog-open { overflow: hidden; }
   cursor: pointer;
 }
 .bb-btn:active { border-color: var(--red); }
+
+/* "do góry" pływa nad dolnym paskiem, z takim samym odstępem jak padding paska */
+.to-top {
+  position: fixed; z-index: 39;
+  right: var(--bb-pad-x);
+  bottom: calc(var(--bottombar-h) + var(--safe-b) + var(--bb-pad-y));
+  background: rgba(17, 17, 17, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0s linear 0.2s;
+}
+.to-top.is-visible {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
 .bb-where {
   flex: 1; min-width: 0; margin: 0;
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
