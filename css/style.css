@@ -145,9 +145,9 @@ main {
 
 /* ---------- Hero ---------- */
 
-.hero { padding: 28px 0 8px; }
+.hero { padding: 24px 0 8px; }
 
-.kicker, .example-label, .forms, .stats dt, .toc-group, .sheet-title, .form-filter-label, .footnotes-title {
+.example-label, .forms, .stats dt, .toc-group, .sheet-title, .form-filter-label, .footnotes-title {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.15em;

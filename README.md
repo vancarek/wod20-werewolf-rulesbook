@@ -25,7 +25,7 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 ## Aktualizacja treści
 
 1. Treść jest w `index.html` (każdy rozdział to `<section class="chapter">`, każdy podrozdział to `<section class="rule">`).
-2. Po każdej zmianie podbij `VERSION` w `sw.js` (np. `w20-v2`), żeby telefony pobrały nową wersję zamiast tej z pamięci offline.
+2. Po każdej zmianie podbij numer wersji w **dwóch miejscach**, tą samą liczbą: `const V = '4'` w `sw.js` oraz `?v=4` przy `css/style.css` i `js/app.js` w `index.html`. Dzięki temu telefony pobiorą nową wersję zamiast tej z pamięci offline.
 
 Źródłowe PDF-y od MG nie są częścią repozytorium (`.gitignore`).
 
