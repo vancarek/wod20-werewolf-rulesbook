@@ -22,8 +22,9 @@
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-head: "Cinzel", Georgia, serif;
 
-  --topbar-h: 112px;
-  --bottombar-h: 60px;
+  --topbar-h: 56px;
+  --bottombar-h: 112px;
+  --kb: 0px; /* wysokość klawiatury ekranowej (iOS), ustawiana w JS */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   --pad: 16px;
@@ -72,19 +73,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  padding: calc(var(--safe-t) + 10px) var(--pad) 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: calc(var(--topbar-h) + var(--safe-t));
+  padding: var(--safe-t) var(--pad) 0;
   background: rgba(0, 0, 0, 0.95);
   border-bottom: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
 
-.topbar-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 34px; margin-bottom: 10px;
-}
-
 .brand {
+  flex: none;
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 20px;
@@ -93,6 +92,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   text-decoration: none;
   text-transform: uppercase;
 }
+
 .brand-sub {
   font-family: var(--font-mono);
   font-weight: 400;
@@ -104,11 +104,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 
 .wake-btn {
+  flex: none;
   display: inline-flex; align-items: center; gap: 6px;
-  height: 34px; padding: 0 12px;
+  height: 36px; padding: 0 10px;
   background: transparent; color: var(--text-soft);
   border: 1px solid var(--line-3); border-radius: 3px;
-  font: inherit; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
 }
 .wake-btn svg { width: 16px; height: 16px; }
@@ -503,10 +505,9 @@ body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20p
 /* ---------- Dolny pasek ---------- */
 
 .bottombar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  height: calc(var(--bottombar-h) + var(--safe-b));
+  position: fixed; left: 0; right: 0; bottom: var(--kb); z-index: 40;
   padding: 8px 10px calc(8px + var(--safe-b));
-  display: flex; align-items: center; gap: 8px;
+  display: flex; flex-direction: column; gap: 8px;
   background: rgba(0, 0, 0, 0.95);
   border-top: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(14px);
@@ -524,6 +525,7 @@ body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20p
 }
 .bb-btn:active { border-color: var(--red); }
 #to-top { padding: 0; width: 44px; }
+.bb-nav { display: flex; align-items: center; gap: 8px; }
 .bb-where {
   flex: 1; min-width: 0; margin: 0;
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -629,3 +631,7 @@ body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20p
   .sheet { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Klawiatura otwarta: pasek przyklejony do klawiatury */
+body.kb-open .bottombar { padding-bottom: 8px; }
+body.kb-open .bb-nav { display: none; }

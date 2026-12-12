@@ -348,7 +348,7 @@
     var setUi = function () {
       var on = !!wakeLock;
       wakeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.textContent = on ? 'Ekran wł.' : 'Ekran';
+      label.textContent = on ? 'Nie gaś ✓' : 'Nie gaś';
       wakeBtn.setAttribute('aria-label', on ? 'Ekran nie wygasa – wyłącz' : 'Nie wygaszaj ekranu');
     };
     var acquire = function () {
@@ -372,6 +372,23 @@
       if (wantWake && !wakeLock && document.visibilityState === 'visible') acquire();
     });
     setUi();
+  }
+
+  /* ---------- Dolny pasek nad klawiaturą ekranową ---------- */
+  // Na iOS i w nowszym Chrome na Androidzie klawiatura zasłania elementy
+  // przyklejone do dołu – podnosimy pasek o jej wysokość.
+  if (window.visualViewport) {
+    var vv = window.visualViewport;
+    var rootStyle = document.documentElement.style;
+    var placeBar = function () {
+      var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      var open = kb > 80;
+      rootStyle.setProperty('--kb', open ? kb + 'px' : '0px');
+      document.body.classList.toggle('kb-open', open);
+    };
+    vv.addEventListener('resize', placeBar);
+    vv.addEventListener('scroll', placeBar);
+    placeBar();
   }
 
   /* ---------- Tryb offline ---------- */
