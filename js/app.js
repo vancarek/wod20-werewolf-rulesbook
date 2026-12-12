@@ -97,10 +97,7 @@
   $('#toc-close').addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   tocList.addEventListener('click', function (e) {
-    if (e.target.closest('a')) {
-      if (searchInput.value) clearSearch();
-      closeSheet();
-    }
+    if (e.target.closest('a')) closeSheet();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSheet();
@@ -137,11 +134,12 @@
 
   function updateWhere() {
     ticking = false;
-    var line = topbar.getBoundingClientRect().bottom + 24;
+    // sekcja jest "bieżąca", gdy jej początek minął ~30% wysokości ekranu
+    var line = Math.max(topbar.getBoundingClientRect().bottom + 24, window.innerHeight * 0.3);
     var current = null;
     for (var i = 0; i < tocLinks.length; i++) {
       var t = tocLinks[i].target;
-      if (t.offsetParent === null) continue; // ukryte przez wyszukiwanie
+      if (t.offsetParent === null) continue; // ukryte (np. filtr form)
       if (t.getBoundingClientRect().top <= line) current = tocLinks[i];
     }
     tocLinks.forEach(function (x) { x.link.classList.toggle('is-current', x === current); });
@@ -152,8 +150,9 @@
   }, { passive: true });
   window.addEventListener('resize', updateWhere);
 
-  /* ---------- Wyszukiwanie (bez polskich znaków też działa) ---------- */
+  /* ---------- Wyszukiwanie: dialog na cały ekran z listą trafień ---------- */
   var FOLD = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z', '’': "'" };
+  // Zamiana 1:1 (ta sama długość), więc indeksy w tekście złożonym = indeksy w oryginale
   function fold(s) {
     var out = '';
     for (var i = 0; i < s.length; i++) {
@@ -163,142 +162,196 @@
     }
     return out;
   }
-
-  var searchInput = $('#search');
-  var noResults = $('#no-results');
-  var debounce;
-
-  function clearMarks() {
-    $$('mark', main).forEach(function (m) {
-      var parent = m.parentNode;
-      parent.replaceChild(document.createTextNode(m.textContent), m);
-      parent.normalize();
-    });
-  }
-
-  function highlight(root, q) {
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        var p = n.parentElement;
-        if (p.closest('.anchor, .is-hidden, .is-filtered')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (node) {
-      var text = node.nodeValue;
-      var f = fold(text);
-      var idx = f.indexOf(q);
-      if (idx === -1) return;
-      var frag = document.createDocumentFragment();
-      var last = 0;
-      while (idx !== -1) {
-        frag.appendChild(document.createTextNode(text.slice(last, idx)));
-        var m = document.createElement('mark');
-        m.textContent = text.slice(idx, idx + q.length);
-        frag.appendChild(m);
-        last = idx + q.length;
-        idx = f.indexOf(q, last);
-      }
-      frag.appendChild(document.createTextNode(text.slice(last)));
-      node.parentNode.replaceChild(frag, node);
-    });
-  }
-
-  function textOf(el, skipSelector) {
-    if (!skipSelector) return fold(el.textContent);
+  function plainText(el) {
     var c = el.cloneNode(true);
-    $$(skipSelector, c).forEach(function (x) { x.remove(); });
-    return fold(c.textContent);
+    $$('.anchor', c).forEach(function (a) { a.remove(); });
+    // komórki tabeli rozdziel separatorem, żeby wiersz czytał się jak jedna linia
+    $$('td, th', c).forEach(function (td) { td.append(' · '); });
+    return c.textContent.replace(/\s+/g, ' ').replace(/( · )+$/, '').trim();
   }
 
-  function showAll() {
-    $$('.is-hidden', main).forEach(function (el) { el.classList.remove('is-hidden'); });
+  // Indeks: akapity, punkty list, wiersze tabel, nagłówki i statystyki manewrów
+  var index = [];
+  $$('.chapter h2, .rule > h3, .move h4, .chapter p, .chapter li, .chapter tbody tr, .stats > div', main).forEach(function (el) {
+    if (el.closest('.form-filter, .no-moves')) return;
+    if (el.matches('p') && el.closest('li, .stats')) return; // bez duplikatów
+    var text = plainText(el);
+    if (!text) return;
+    var ch = el.closest('.chapter');
+    var rule = el.closest('.rule');
+    var move = el.closest('.move');
+    var crumb = [plainHeading(ch)];
+    if (rule) crumb.push(plainHeading(rule));
+    if (move && !el.matches('h4')) crumb.push(plainText($('h4', move)));
+    index.push({ el: el, text: text, folded: fold(text), crumb: crumb });
+  });
+
+  var dialog = $('#search-dialog');
+  var searchInput = $('#search');
+  var results = $('#search-results');
+  var status = $('#search-status');
+  var searchOpenBtn = $('#search-open');
+  var hint = status.textContent;
+  var pushed = false;
+  var pendingJump = null;
+  var debounce;
+  var MAX_HITS = 150;
+  var CHEVRON = '<svg class="sd-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+  history.scrollRestoration = 'manual';
+
+  function plural(n) {
+    if (n === 1) return 'wynik';
+    var d = n % 10, t = n % 100;
+    return (d >= 2 && d <= 4 && (t < 12 || t > 14)) ? 'wyniki' : 'wyników';
+  }
+
+  function crumbNode(parts) {
+    var span = document.createElement('span');
+    span.className = 'sd-crumb';
+    parts.forEach(function (part, i) {
+      if (i) span.insertAdjacentHTML('beforeend', CHEVRON);
+      var t = document.createElement('span');
+      t.textContent = part;
+      span.appendChild(t);
+    });
+    return span;
+  }
+
+  function snippet(item, q) {
+    var idx = item.folded.indexOf(q);
+    var start = Math.max(0, idx - 28);
+    if (start > 0) {
+      var sp = item.text.lastIndexOf(' ', start);
+      start = sp > idx - 40 ? sp + 1 : start;
+    }
+    var frag = document.createDocumentFragment();
+    if (start > 0) frag.append('…');
+    var pos = start;
+    while (idx !== -1) {
+      frag.append(item.text.slice(pos, idx));
+      var m = document.createElement('mark');
+      m.textContent = item.text.slice(idx, idx + q.length);
+      frag.append(m);
+      pos = idx + q.length;
+      idx = item.folded.indexOf(q, pos);
+    }
+    frag.append(item.text.slice(pos));
+    return frag;
   }
 
   function runSearch() {
-    var raw = searchInput.value.trim();
-    var q = fold(raw);
-    clearMarks();
-    showAll();
+    var q = fold(searchInput.value.trim());
+    results.textContent = '';
+    if (q.length < 2) { status.textContent = hint; return; }
 
-    if (q.length < 2) {
-      document.body.classList.remove('searching');
-      noResults.hidden = true;
-      updateWhere();
+    var hits = index.filter(function (it) { return it.folded.indexOf(q) !== -1; });
+    if (!hits.length) {
+      status.textContent = 'Nic nie znaleziono. Spróbuj innego słowa, np. soak, frenzy albo DC.';
       return;
     }
-    document.body.classList.add('searching');
-    var anyChapter = false;
+    status.textContent = hits.length + ' ' + plural(hits.length) +
+      (hits.length > MAX_HITS ? ', pokazuję pierwsze ' + MAX_HITS + '. Doprecyzuj hasło.' : '');
 
-    chapters.forEach(function (ch) {
-      var h2Match = textOf($('h2', ch)).indexOf(q) !== -1;
-      var rules = $$(':scope > .rule', ch);
-      var introMatch = textOf(ch, ':scope > .rule').indexOf(q) !== -1;
-      var anyRule = false;
-
-      rules.forEach(function (rule) {
-        var moves = $$('.move', rule);
-        var visible;
-        if (h2Match) {
-          visible = true;
-        } else if (moves.length) {
-          var headMatch = textOf(rule, '.move, .no-moves').indexOf(q) !== -1;
-          var anyMove = false;
-          moves.forEach(function (mv) {
-            var hit = headMatch || textOf(mv).indexOf(q) !== -1;
-            mv.classList.toggle('is-hidden', !hit);
-            if (hit) anyMove = true;
-          });
-          visible = anyMove;
-        } else {
-          visible = textOf(rule).indexOf(q) !== -1;
-        }
-        rule.classList.toggle('is-hidden', !visible);
-        if (visible) anyRule = true;
-      });
-
-      // Wstęp rozdziału (tekst poza .rule) pokazujemy tylko, gdy pasuje
-      $$(':scope > :not(.rule):not(h2)', ch).forEach(function (el) {
-        var keep = h2Match || textOf(el).indexOf(q) !== -1;
-        el.classList.toggle('is-hidden', !keep);
-      });
-
-      var chVisible = h2Match || introMatch || anyRule;
-      ch.classList.toggle('is-hidden', !chVisible);
-      if (chVisible) anyChapter = true;
+    var frag = document.createDocumentFragment();
+    hits.slice(0, MAX_HITS).forEach(function (it) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sd-hit';
+      var line = document.createElement('span');
+      line.className = 'sd-line';
+      line.appendChild(snippet(it, q));
+      btn.append(crumbNode(it.crumb), line);
+      btn.addEventListener('click', function () { jumpTo(it.el); });
+      li.appendChild(btn);
+      frag.appendChild(li);
     });
+    results.appendChild(frag);
+    results.scrollTop = 0;
+  }
 
-    noResults.hidden = anyChapter;
-    if (anyChapter) highlight(main, q);
-    window.scrollTo(0, 0);
+  function openSearch() {
+    if (dialog.open) return;
+    closeSheet();
+    dialog.showModal();
+    searchInput.focus(); // synchronicznie po stuknięciu: na iOS otwiera klawiaturę
+    searchInput.select();
+    document.body.classList.add('dialog-open');
+    history.pushState({ w20search: true }, '');
+    pushed = true;
+  }
+
+  function finishClose() {
+    if (dialog.open) dialog.close();
+    document.body.classList.remove('dialog-open');
+    if (pendingJump) {
+      var el = pendingJump;
+      pendingJump = null;
+      requestAnimationFrame(function () { reveal(el); });
+    } else {
+      searchOpenBtn.focus({ preventScroll: true });
+    }
+  }
+
+  // Zamknięcie cofa wpis w historii, więc systemowy "wstecz" na Androidzie
+  // zamyka wyszukiwanie zamiast wychodzić ze strony.
+  function closeSearch() {
+    if (pushed) { pushed = false; history.back(); }
+    else finishClose();
+  }
+  window.addEventListener('popstate', function () {
+    if (dialog.open) { pushed = false; finishClose(); }
+  });
+
+  function reveal(el) {
+    var mv = el.closest('.move');
+    if (mv && mv.classList.contains('is-filtered')) {
+      var all = $('.chip[data-form="all"]');
+      if (all) all.click();
+    }
+    el.scrollIntoView({ block: 'center' });
+    el.classList.remove('flash');
+    void el.offsetWidth; // restart animacji
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1900);
     updateWhere();
   }
 
-  function clearSearch() {
-    searchInput.value = '';
-    runSearch();
+  function jumpTo(el) {
+    pendingJump = el;
+    searchInput.blur();
+    closeSearch();
   }
 
+  searchOpenBtn.addEventListener('click', openSearch);
+  $('#search-close').addEventListener('click', closeSearch);
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeSearch(); });
   searchInput.addEventListener('input', function () {
     clearTimeout(debounce);
-    debounce = setTimeout(runSearch, 160);
+    debounce = setTimeout(runSearch, 120);
   });
   searchInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { clearSearch(); searchInput.blur(); }
-    if (e.key === 'Enter') searchInput.blur(); // chowa klawiaturę na telefonie
+    if (e.key === 'Enter') searchInput.blur(); // chowa klawiaturę, wyniki zostają
   });
-  // Kliknięcie w link podczas szukania: pokaż całą stronę i przejdź do celu
-  main.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (!a || !searchInput.value) return;
-    var id = a.getAttribute('href').slice(1);
-    clearSearch();
-    var t = document.getElementById(id);
-    if (t) { e.preventDefault(); t.scrollIntoView(); history.replaceState(null, '', '#' + id); }
-  });
+  // przewijanie listy chowa klawiaturę, żeby było widać więcej wyników
+  results.addEventListener('touchstart', function () {
+    if (document.activeElement === searchInput) searchInput.blur();
+  }, { passive: true });
+
+  /* ---------- Komunikat (toast) ---------- */
+  var toast = $('#toast');
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    toast.classList.remove('is-out');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.add('is-out');
+      toastTimer = setTimeout(function () { toast.hidden = true; }, 250);
+    }, 2200);
+  }
 
   /* ---------- Filtr manewrów wg formy ---------- */
   var chips = $$('.form-filter .chip');
@@ -344,11 +397,9 @@
 
   if ('wakeLock' in navigator) {
     wakeBtn.hidden = false;
-    var label = $('.wake-label', wakeBtn);
     var setUi = function () {
       var on = !!wakeLock;
       wakeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.textContent = on ? 'Nie gaś ✓' : 'Nie gaś';
       wakeBtn.setAttribute('aria-label', on ? 'Ekran nie wygasa – wyłącz' : 'Nie wygaszaj ekranu');
     };
     var acquire = function () {
@@ -362,9 +413,12 @@
       if (wakeLock) {
         wantWake = false;
         wakeLock.release();
+        showToast('Ekran może znów wygasać');
       } else {
         wantWake = true;
-        acquire();
+        acquire().then(function () {
+          showToast(wakeLock ? 'Ekran nie zgaśnie, dopóki strona jest otwarta' : 'Nie udało się włączyć blokady ekranu');
+        });
       }
     });
     // Blokada zwalnia się po zminimalizowaniu – przywróć po powrocie
@@ -374,17 +428,15 @@
     setUi();
   }
 
-  /* ---------- Dolny pasek nad klawiaturą ekranową ---------- */
-  // Na iOS i w nowszym Chrome na Androidzie klawiatura zasłania elementy
-  // przyklejone do dołu – podnosimy pasek o jej wysokość.
+  /* ---------- Klawiatura ekranowa ---------- */
+  // Na iOS i w nowszym Chrome na Androidzie klawiatura zasłania dół ekranu –
+  // lista wyników w dialogu kończy się nad klawiaturą.
   if (window.visualViewport) {
     var vv = window.visualViewport;
     var rootStyle = document.documentElement.style;
     var placeBar = function () {
       var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-      var open = kb > 80;
-      rootStyle.setProperty('--kb', open ? kb + 'px' : '0px');
-      document.body.classList.toggle('kb-open', open);
+      rootStyle.setProperty('--kb', kb > 80 ? kb + 'px' : '0px');
     };
     vv.addEventListener('resize', placeBar);
     vv.addEventListener('scroll', placeBar);

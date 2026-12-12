@@ -23,7 +23,7 @@
   --font-head: "Cinzel", Georgia, serif;
 
   --topbar-h: 56px;
-  --bottombar-h: 112px;
+  --bottombar-h: 60px;
   --kb: 0px; /* wysokość klawiatury ekranowej (iOS), ustawiana w JS */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
@@ -105,15 +105,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .wake-btn {
   flex: none;
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 10px;
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; padding: 0;
   background: transparent; color: var(--text-soft);
   border: 1px solid var(--line-3); border-radius: 3px;
-  font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-  white-space: nowrap;
   cursor: pointer;
 }
-.wake-btn svg { width: 16px; height: 16px; }
+.wake-btn svg { width: 18px; height: 18px; }
 .wake-btn[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: rgba(197, 160, 89, 0.08); }
 
 .search { position: relative; }
@@ -513,24 +511,116 @@ mark {
   border-radius: 2px;
   padding: 0 1px;
 }
-.is-hidden { display: none !important; }
-.no-results {
-  margin: 24px 0;
-  padding: 16px;
-  border: 1px dashed var(--line-3);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 14px;
+
+body.dialog-open { overflow: hidden; }
+
+.search-dialog {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  display: none;
+  flex-direction: column;
+  padding-bottom: var(--kb);
 }
-body.searching .hero { display: none; }
-body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20px; }
+.search-dialog[open] { display: flex; }
+.search-dialog::backdrop { background: var(--bg); }
+
+.sd-head {
+  flex: none;
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(var(--safe-t) + 10px) 10px 10px var(--pad);
+  border-bottom: 1px solid var(--line-2);
+  background: rgba(0, 0, 0, 0.95);
+}
+.sd-head .search { flex: 1; min-width: 0; }
+.sd-close {
+  flex: none;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: none; border: 0; color: var(--text-soft); cursor: pointer;
+}
+
+.sd-status {
+  flex: none;
+  margin: 0;
+  padding: 10px var(--pad);
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--label);
+  line-height: 1.5;
+}
+
+.sd-results {
+  flex: 1; min-height: 0;
+  list-style: none; margin: 0; padding: 0 0 calc(16px + var(--safe-b));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.sd-results li { padding: 0; margin: 0; }
+.sd-results li::before { display: none; }
+.sd-hit {
+  display: block; width: 100%;
+  padding: 10px var(--pad);
+  background: none;
+  border: 0; border-top: 1px solid var(--line);
+  color: inherit; font: inherit; text-align: left;
+  cursor: pointer;
+}
+.sd-results li:first-child .sd-hit { border-top: 0; }
+.sd-hit:active { background: var(--panel-2); }
+.sd-crumb {
+  display: flex; align-items: center; gap: 2px;
+  min-width: 0;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap; overflow: hidden;
+}
+.sd-crumb > span { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.sd-crumb > span:first-child { flex: none; color: var(--red-bright); }
+.sd-sep { width: 12px; height: 12px; color: var(--label); }
+.sd-line {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px; line-height: 1.45;
+  color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* podświetlenie miejsca, do którego przeniósł wynik */
+@keyframes flash {
+  0%, 40% { background-color: rgba(197, 160, 89, 0.28); box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.28); }
+  100% { background-color: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+.flash { animation: flash 1.8s ease-out; border-radius: 3px; }
+
+/* ---------- Komunikat ---------- */
+
+.toast {
+  position: fixed; left: 50%; z-index: 70;
+  bottom: calc(var(--bottombar-h) + var(--safe-b) + 12px);
+  transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 12px; line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.25s;
+}
+.toast.is-out { opacity: 0; }
 
 /* ---------- Dolny pasek ---------- */
 
 .bottombar {
-  position: fixed; left: 0; right: 0; bottom: var(--kb); z-index: 40;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: calc(var(--bottombar-h) + var(--safe-b));
   padding: 8px 10px calc(8px + var(--safe-b));
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; align-items: center; gap: 8px;
   background: rgba(0, 0, 0, 0.95);
   border-top: 1px solid var(--line-2);
   -webkit-backdrop-filter: blur(14px);
@@ -538,17 +628,14 @@ body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20p
 }
 .bb-btn {
   flex: none;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-width: 44px; height: 44px; padding: 0 14px;
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
   background: var(--panel-2);
   border: 1px solid var(--line-3); border-radius: 3px;
   color: var(--white);
-  font: inherit; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
   cursor: pointer;
 }
 .bb-btn:active { border-color: var(--red); }
-#to-top { padding: 0; width: 44px; }
-.bb-nav { display: flex; align-items: center; gap: 8px; }
 .bb-where {
   flex: 1; min-width: 0; margin: 0;
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -656,5 +743,4 @@ body.searching .chapter:first-of-type, body.searching .chapter { margin-top: 20p
 }
 
 /* Klawiatura otwarta: pasek przyklejony do klawiatury */
-body.kb-open .bottombar { padding-bottom: 8px; }
-body.kb-open .bb-nav { display: none; }
+
