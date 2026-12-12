@@ -392,9 +392,20 @@
   }
 
   /* ---------- Tryb offline ---------- */
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    // Po aktywacji nowej wersji odśwież stronę raz, żeby od razu
+    // pokazać nowy wygląd (tylko przy aktualizacji, nie przy pierwszej wizycie).
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(function (reg) { reg.update(); })
+        .catch(function () {});
     });
   }
 
