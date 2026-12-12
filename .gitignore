@@ -1,0 +1,6 @@
+# Źródłowe PDF-y od MG – nie publikujemy ich
+*.pdf
+
+.DS_Store
+Thumbs.db
+.claude/

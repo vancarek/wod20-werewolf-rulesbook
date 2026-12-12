@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>W20 · Skrócone zasady dla graczy</title>
+  <meta name="description" content="Skrócone zasady Werewolf: The Apocalypse (W20) dla graczy: czas, kości, akcje, Rage, Gnosis, Willpower, życie, walka, broń i manewry.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="W20 zasady">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#top">W20 <span class="brand-sub">Zasady</span></a>
+      <button class="wake-btn" id="wake-btn" type="button" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M5 12H3m18 0h-2M6.3 6.3 4.9 4.9m14.2 14.2-1.4-1.4m0-11.4 1.4-1.4M4.9 19.1l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+        <span class="wake-label">Ekran</span>
+      </button>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Szukaj: soak, frenzy, DC…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj w zasadach">
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="tresc">
+      <section class="hero" id="top">
+        <p class="kicker">Granie w Grę</p>
+        <h1>Werewolf: The&nbsp;Apocalypse</h1>
+        <p class="lede">Skrócone zasady dla graczy (W20)</p>
+        <ul class="hero-chips">
+          <li><a href="#czas">Czas</a></li>
+          <li><a href="#rzucanie-koscmi">Kości</a></li>
+          <li><a href="#typy-akcji">Akcje</a></li>
+          <li><a href="#rage">Rage</a></li>
+          <li><a href="#gnosis">Gnosis</a></li>
+          <li><a href="#willpower">Willpower</a></li>
+          <li><a href="#zycie">Życie</a></li>
+          <li><a href="#walka">Walka</a></li>
+          <li><a href="#bron-dystansowa">Broń</a></li>
+          <li><a href="#manewry">Manewry</a></li>
+        </ul>
+      </section>
+
+      <p class="no-results" id="no-results" hidden>Nic nie znaleziono. Spróbuj innego słowa, np. <em>soak</em>, <em>frenzy</em> albo <em>DC</em>.</p>
+
+      <!-- 1. CZAS -->
+      <section class="chapter" id="czas">
+        <h2><span class="num">1.</span> Czas</h2>
+        <p>Czas w grze jest podzielony na jednostki, które pomagają w prowadzeniu gry.</p>
+
+        <section class="rule" id="tura">
+          <h3><span class="num">1.1.</span> Turn (tura)</h3>
+          <p>Czas, jaki zajmuje wykonanie prostej akcji – najczęściej 3&nbsp;s, do 3&nbsp;min, jeśli to złożona czynność (najczęściej używane podczas walki).</p>
+        </section>
+        <section class="rule" id="scena">
+          <h3><span class="num">1.2.</span> Scene (scena)</h3>
+          <p>Fragment historii znajdujący się w jednej lokalizacji. Scena może się składać z tak wielu tur, jak jest to potrzebne. To może być walka bądź rozmowa. Sceny składające się z dialogów nie muszą być możliwe do podziału na tury.</p>
+        </section>
+        <section class="rule" id="rozdzial">
+          <h3><span class="num">1.3.</span> Rozdział</h3>
+          <p>Rozdział to samodzielna część większej historii. Rozdział prawie zawsze jest rozgrywany w trakcie jednej sesji.</p>
+        </section>
+        <section class="rule" id="historia">
+          <h3><span class="num">1.4.</span> Story (historia)</h3>
+          <p>Cała historia, która może zostać rozegrana w trakcie jednej sesji bądź paru.</p>
+        </section>
+        <section class="rule" id="kronika">
+          <h3><span class="num">1.5.</span> Chronicle (kronika)</h3>
+          <p>Seria historii powiązanych ze sobą. Najczęściej mających wspólny wątek lub toposy.</p>
+        </section>
+        <section class="rule" id="downtime">
+          <h3><span class="num">1.6.</span> Downtime</h3>
+          <p>Czas odbywający się pomiędzy rozdziałami albo w trakcie historii, kiedy mistrz gry mówi, że mija czas, np. w&nbsp;trakcie lotu samolotem przez 3&nbsp;h.</p>
+          <p>Gracze mogą wykonywać proste czynności w trakcie downtime’u.</p>
+        </section>
+      </section>
+
+      <!-- 2. RZUCANIE KOŚĆMI -->
+      <section class="chapter" id="rzucanie-koscmi">
+        <h2><span class="num">2.</span> Rzucanie kośćmi</h2>
+        <p>Gra używa puli kości k10 (kości 10-ścienne) – łącząc <strong>attribute + skill +/− modifier</strong> (modyfikator może ustalić mistrz gry, mówiąc na przykład, że strzał z pistoletu jest trudniejszy przez deszcz: −2 kości z puli). Trudność rzutu wyznacza mistrz gry, mówiąc liczbę przed wykonaniem rzutu.</p>
+        <aside class="example">
+          <p class="example-label">Przykład</p>
+          <p>John próbuje śledzić grupę łowców. Mistrz gry mówi mu, że ma wykonać rzut na perception + survival (DC&nbsp;7). John ma percepcję i survival na poziomie 3. Więc jego pula kości to 3 + 3 = 6, więc rzuca 6 kośćmi k10.</p>
+          <p>John wyrzucił 3, 5, 4, 5, 6, 6 – ponieważ mistrz gry ustalił DC na 7, a na żadnej wyrzuconej kości nie było liczby 7 (lub wyższej), rzut zakończył się porażką.</p>
+        </aside>
+
+        <section class="rule" id="trudnosc">
+          <h3><span class="num">2.1.</span> Trudność rzutu (DC)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="c">DC</th><th>Trudność</th><th>Przykład</th></tr></thead>
+              <tbody>
+                <tr><td class="c strong">3</td><td>banalny</td><td>skanowanie małego tłumu dla znajomej twarzy</td></tr>
+                <tr><td class="c strong">4</td><td>łatwy</td><td>śledzenie strużki krwi po zapachu</td></tr>
+                <tr><td class="c strong">5</td><td>normalny</td><td>siłowanie się na rękę ze studentem 1. roku AWF-u</td></tr>
+                <tr><td class="c strong">6</td><td>rutyna</td><td>strzelanie z broni</td></tr>
+                <tr><td class="c strong">7</td><td>wymagający</td><td>znalezienie ukrywającego się ducha</td></tr>
+                <tr><td class="c strong">8</td><td>trudny</td><td>przekonywanie policjanta, że twoja niezarejestrowana broń nie jest jego problemem</td></tr>
+                <tr><td class="c strong">9</td><td>bardzo trudny</td><td>chodzenie po linie na wysokości</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="sukcesy">
+          <h3><span class="num">2.2.</span> Zakresy sukcesów</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="c">Sukcesy</th><th>Poziom</th><th>Przykład</th></tr></thead>
+              <tbody>
+                <tr><td class="c strong">1</td><td>marginalny</td><td>utrzymujesz w ruchu zepsutą lodówkę, aż przyjdzie złota rączka</td></tr>
+                <tr><td class="c strong">2</td><td>umiarkowany</td><td>stworzenie użytecznej, ale brzydkiej rzeczy</td></tr>
+                <tr><td class="c strong">3</td><td>kompletny</td><td>naprawienie czegoś, jakby było nowe</td></tr>
+                <tr><td class="c strong">4</td><td>—</td><td>poprawiłeś wydajność swojego samochodu w procesie jego naprawy</td></tr>
+                <tr><td class="c strong">5</td><td>fenomenalny</td><td>stworzyłeś magnum opus</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="botche">
+          <h3><span class="num">2.3.</span> Botches – błędy krytyczne</h3>
+          <p>Oprócz porażek oraz sukcesów podczas rzutu można również wyrzucić na kości 1. Każda wyrzucona jedynka canceluje jedną kość sukcesu. Jednakże, jeśli pomimo wyrzuconych jedynek dalej pozostaje nie scancelowana kość, rzut dalej kończy się sukcesem.</p>
+          <aside class="example">
+            <p class="example-label">Przykład</p>
+            <p>John podczas walki z fomori próbuje zrobić salto. Mistrz gry ustala DC na 8. John ma dex na 3 i athletics na 4. 3 + 4 = 7. John wyrzuca 1, 1, 1, 8, 8, 8, 8.</p>
+            <p>Akcja Johna kończy się pomyślnie jednym sukcesem (3 botche cancelują 3 sukcesy).</p>
+            <p>Analogicznie sytuacja, w której John wyrzuciłby 1, 1, 1, 1, 8, 8, 8, zakończyłaby się botchem, ponieważ nie byłoby ani jednego sukcesu.</p>
+          </aside>
+          <p>Botch jest sytuacją gorszą od porażki, ponieważ sytuacja zmienia się w dramatyczną porażkę, która może skomplikować bądź zniweczyć cały plan graczy. Więc John skręciłby sobie nogę w trakcie skoku w tył.</p>
+        </section>
+      </section>
+
+      <!-- 3. TYPY AKCJI -->
+      <section class="chapter" id="typy-akcji">
+        <h2><span class="num">3.</span> Typy akcji</h2>
+        <p>Każdy typ akcji reprezentuje sposób, w jaki gracze mogą wchodzić w interakcje ze światem. Większość akcji wymaga 1 rzutu, chyba że sprecyzowano inaczej.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Typ</th><th class="c">Rzut?</th><th class="c">Zajmuje czas?</th><th>Opis</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">Reflexive actions</td><td class="c">nie</td><td class="c">nie</td><td>Akcje, które są natychmiastowe i nie wymagają rzutu.</td></tr>
+              <tr><td class="strong">Automatyczne akcje</td><td class="c">nie</td><td class="c">tak</td><td>Akcje, które nie wymagają rzutu, ale liczą się jako akcja i zajmują czas.</td></tr>
+              <tr><td class="strong">Fixed actions</td><td class="c">tak</td><td class="c">tak</td><td>Akcje, które wymagają rzutu oraz zabierają czas (wszystkie rzuty na chuj).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="rule" id="reflexive">
+          <h3><span class="num">3.1.</span> Reflexive actions</h3>
+          <p>Akcje, które nie wymagają rzutu, ale można je zrobić od razu.</p>
+          <ul>
+            <li><strong>Poddawanie akcji</strong> – gracz postanawia nie wykonywać czegoś, dopóki ktoś inny pierwszy tego nie zrobi. W trakcie walki może poddać swoją turę, a jeśli każdy to zrobi, to kończy się tura.</li>
+            <li><strong>Zużywanie rage’u</strong> – w każdym momencie tury można użyć rage’u w granicach jego zasad (to dalej będzie).</li>
+            <li><strong>Leczenie się</strong> – wilkołaki się szybko leczą (patrz <a href="#leczenie">dalej</a>).</li>
+            <li><strong>Powrót do breed form</strong> – w zależności od pochodzenia Garou może natychmiastowo powrócić do swojej formy, w której się urodził: Homid – do człowieka, Lupus – do wilka, Metis – do Crinos.</li>
+          </ul>
+        </section>
+
+        <section class="rule" id="automatic">
+          <h3><span class="num">3.2.</span> Automatic actions</h3>
+          <p>Te akcje zajmują parę sekund, czyli mniej więcej turę. Jeśli chcesz zrobić coś oprócz tego, musisz podzielić swoją pulę kości.</p>
+          <ul>
+            <li><strong>Poruszanie się</strong> – jeśli gracz chce poruszyć się więcej, niż jego bazowy ruch mu na to pozwala, musi wykonać akcję.</li>
+            <li><strong>Stawanie na nogi</strong> – dwunogie postacie mogą stanąć na nogi w trakcie jednej akcji, natomiast 4-nogie (jak Hispo i Lupus Garou) mogą podnieść się z ziemi dopiero na początku następnej tury.</li>
+            <li><strong>Rozmawianie</strong> – jeśli postać używa krótkich fraz albo sentencji (około 6&nbsp;s albo mniej), nie musi zużywać akcji, aby to zrobić.</li>
+            <li><strong>Przygotowanie broni</strong> – chwytanie albo mierzenie z broni wymaga akcji, ale nie rzutu (chyba że są komplikacje, jak chwytanie broni z biurka w trakcie strzelaniny). Amunicja do broni automatycznej może być zmieniona przez podział puli kości. Broń nieautomatyczna wymaga jednej bądź więcej tur.</li>
+            <li><strong>Odpalanie samochodu.</strong></li>
+          </ul>
+        </section>
+
+        <section class="rule" id="resisted">
+          <h3><span class="num">3.3.</span> Resisted actions</h3>
+          <p>Kiedy postacie wchodzą w konflikt i pojedynczy rzut nie jest wystarczający, aby oddać konflikt pomiędzy stronami, można użyć wtedy resisted actions.</p>
+          <p>Każda ze stron rzuca na ustalone przez mistrza DC. Strona, która wyrzuci najwięcej sukcesów, wygrywa konflikt. Sukcesy przeciwnika eliminują zdane kości w podobny sposób jak botchowe jedynki.</p>
+          <aside class="example">
+            <p class="example-label">Przykład</p>
+            <p>Gracz wyrzuci 4 sukcesy na 3 sukcesy przeciwnika – gracz osiąga sukces o wartości 1 (marginalny).</p>
+          </aside>
+        </section>
+
+        <section class="rule" id="extended">
+          <h3><span class="num">3.4.</span> Extended actions</h3>
+          <p>Jeśli czynność jest zbyt złożona albo zajmuje bardzo dużo czasu, mistrz gry może postanowić o użyciu extended akcji. Takie akcje wymagają więcej niż jednego sukcesu, aby je zdać.</p>
+          <aside class="example">
+            <p class="example-label">Przykład</p>
+            <p>John ściga fomora przez ulice miasta. Fomor dobiegł do magazynu i zaryglował drzwi za sobą. Mistrz gry ustalił, że potrzeba 15 sukcesów, aby przedostać się przez drzwi. W takiej sytuacji gracz musi rzucać pulą kości co turę do uzyskania wymaganej puli sukcesów.</p>
+          </aside>
+        </section>
+
+        <section class="rule" id="multiple">
+          <h3><span class="num">3.5.</span> Multiple actions</h3>
+          <p>Jeśli w ciągu 1 tury chce się wykonać więcej niż 1 akcję bez użycia rage’u, należy wykonać multiple akcje. Najpierw gracz musi zadeklarować, co chce zrobić. Potem mistrz gry mówi mu, jakie atrybuty i skille potrzebuje, aby wykonać dwie bądź więcej akcji w jednej turze. Gracz wtedy musi wybrać najmniejszą pulę kości spomiędzy dwóch lub więcej akcji.</p>
+          <p>Gracz może wybrać, jak alokować pulę kości pomiędzy akcjami, ale każda akcja musi mieć co najmniej jedną kość przypisaną do niej.</p>
+          <aside class="example">
+            <p class="example-label">Przykład</p>
+            <p>John chce wybić zęby facetowi, który mu grozi, jednocześnie zastraszając resztę jego ekipy tym wyczynem. John ma: DEX 2, brawl 3, charisma 4 i intimidation 3.</p>
+            <p>Kopnięcie ma pulę kości 5, a zastraszenie 7. Pula kości 5 jest mniejsza, więc to ona będzie rzucana. John przypisuje 3/5 na kopnięcie, a 2/5 na zastraszenie.</p>
+          </aside>
+        </section>
+
+        <section class="rule" id="teamwork">
+          <h3><span class="num">3.6.</span> Teamwork</h3>
+          <p>Za pozwoleniem mistrza gracze mogą połączyć swoje wysiłki, aby wspólnie wykonać akcję. W takiej sytuacji wszyscy gracze rzucają i łączą swoją liczbę sukcesów, ale również porażek.</p>
+          <p class="note">Gracz, który wyrzuci 3 × 1, canceluje 2 sukcesy drugiego gracza.</p>
+        </section>
+      </section>
+
+      <!-- 4. RAGE -->
+      <section class="chapter" id="rage">
+        <h2><span class="num">4.</span> Rage</h2>
+        <p>Rage reprezentuje nadprzyrodzony gniew, który jest w każdym Garou.</p>
+        <p>Jako mechanika: na początku tury gracz może zadeklarować użycie rage’u (nie może użyć więcej niż połowy swojego rage’u w jednej turze). Każde użycie rage’u może wymusić rage roll.</p>
+        <p class="note">Rage może być użyty tylko w sytuacjach stresowych.</p>
+
+        <section class="rule" id="rage-zastosowania">
+          <h3><span class="num">4.1.</span> Zastosowania rage’u</h3>
+          <ul>
+            <li><strong>Frenzy</strong> – 4 sukcesy na rage roll (więcej <a href="#rage-roll">potem</a>).</li>
+            <li><strong>Ekstra akcje</strong> – Garou może użyć 1 punktu rage’u, aby uzyskać jedną akcję więcej. Nie może użyć więcej niż połowę perma rage’u.</li>
+            <li><strong>Zmiana formy</strong> – gracz może pominąć rzut na zmianę formy (stamina + primal urge), aby się natychmiastowo zmienić.</li>
+            <li><strong>Recovering from stun</strong> – jeśli postać straci w jednej turze więcej swojego życia, niż ma staminy, jest zestunowana i nie może nic zrobić do końca tury. Rage ignoruje ten efekt.</li>
+            <li><strong>Remaining active</strong> – jeśli postać stanie się incapacitated po utracie HP, można użyć rage’u, aby grać dalej, ale to wymaga rage rolla (DC&nbsp;8). Każdy sukces rage rolla leczy 1 poziom HP niezależnie od obrażeń; jeśli nie zda, leżysz dalej.</li>
+            <li><strong>Beast within</strong> – każdy punkt obecnego rage’u powyżej obecnego willpoweru zabiera 1 kość do rzutów społecznych. Ludzie oraz inne wilkołaki nie chcą być blisko takiej osoby.</li>
+            <li><strong>Losing the wolf</strong> – jeśli postać zużyje cały swój rage i willpower, nie może zmieniać się w żadną inną formę oprócz breed form. Żeby móc się znowu zmieniać, musi zdobyć chociaż jeden punkt rage’u. Aby zdobyć jeden punkt rage’u, postać musi mieć przynajmniej 1 punkt willpower.</li>
+          </ul>
+        </section>
+
+        <section class="rule" id="rage-roll">
+          <h3><span class="num">4.2.</span> Rage roll</h3>
+          <p>Rage roll to rzut na to, czy postać gracza wchodzi we frenzy. Mistrz gry dyktuje sytuacje, które mogą doprowadzić do szału. Jako wilkołaki postacie graczy są nieskończenie bardziej wściekłe niż najbardziej skłonna do agresji osoba, którą znają w rzeczywistym życiu.</p>
+          <p class="formula">Liczba kości = maksymalna wartość perma rage’u gracza vs DC wyznaczone przez mistrza gry. <strong>4 sukcesy oznaczają frenzy.</strong></p>
+          <p>Gracze, którzy mają mniej niż 4 perma rage’u, dalej mogą wejść we frenzy w określonych przypadkach, np. arachnofob wchodzi twarzą w twarz z Ananasi (werespider). W takiej sytuacji mistrz gry może tymczasowo podnieść rage gracza ponad jego permanentny poziom dla fabuły.</p>
+          <h4>Przykłady sytuacji triggerujących rage</h4>
+          <ul class="cols">
+            <li>Poniżenie bądź duże poczucie wstydu</li>
+            <li>Silne uczucie, jak gniew, pożądanie lub zazdrość</li>
+            <li>Potężny głód</li>
+            <li>Uwięzienie</li>
+            <li>Bezradność</li>
+            <li>Taunted by superior enemy</li>
+            <li>Duże ilości srebra</li>
+            <li>Członek watahy zostaje ranny</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 5. GNOSIS -->
+      <section class="chapter" id="gnosis">
+        <h2><span class="num">5.</span> Gnosis</h2>
+        <p>Gnosis reprezentuje duchową siłę Garou i jego więź z Umbrą. Postacie z niskim gnosis będą miały problem, aby nawiązać kontakt z duchami. Postacie ze zbyt dużym gnosis będą miały problem z rozróżnianiem świata materialnego od Umbry.</p>
+
+        <section class="rule" id="gnosis-zastosowania">
+          <h3><span class="num">5.1.</span> Zastosowania gnosis</h3>
+          <ul>
+            <li><strong>Rage i gnosis</strong> – gracz nie może użyć rage’u i gnosis w tej samej turze. Wyjątkiem są niektóre dary, które wymagają obydwu. Np. Garou nie może użyć multi akcji rage’u i aktywować fetysza w tej samej turze.</li>
+            <li><strong>Noszenie srebra</strong> – za każdy obiekt będący ze srebra lub posiadający je w części postać traci jeden punkt temporary gnosis. Silniejsze przedmioty zabierają więcej. Utrata gnosis w ten sposób utrzymuje się tylko jeden dzień.</li>
+            <li><strong>Używanie darów</strong> – self explanatory.</li>
+            <li><strong>Fetysze</strong> – aktywowanie fetyszów (będzie potem).</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 6. WILLPOWER -->
+      <section class="chapter" id="willpower">
+        <h2><span class="num">6.</span> Willpower</h2>
+        <p>Wszystkie istoty i ludzie w Świecie Mroku posiadają willpower. Reprezentuje zdolność do popychania siebie ponad swoje limity. Po wyczerpaniu willpoweru postacie nie są zdolne do wykonywania swoich obowiązków. Nie będzie ich obchodzić, co się im stanie.</p>
+
+        <section class="rule" id="willpower-zastosowania">
+          <h3><span class="num">6.1.</span> Zastosowania willpoweru</h3>
+          <ul>
+            <li><strong>Automatyczne sukcesy</strong> – użycie 1 pkt willpower gwarantuje jeden dodatkowy sukces. Użycie w ten sposób willpoweru neguje botch kompletnie. Niektóre rolle nie pozwalają na użycie willpower, np. damage rolle albo gifts.</li>
+            <li><strong>Uncontrollable urges</strong> – można tego użyć, aby powstrzymać postać przed poddaniem się jakiemuś impulsowi, jak na przykład zaatakowanie przeciwnika Wyrma albo ucieczka przed ostrzałem. W niektórych sytuacjach trzeba co turę zużywać willpower, aby pozostać w sytuacji triggerującej.</li>
+            <li><strong>Halting frenzies</strong> – powstrzymywanie frenzy.</li>
+            <li><strong>Fighting on</strong> – ignorowanie wound penalties na pojedynczym rzucie.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 7. ŻYCIE I OBRAŻENIA -->
+      <section class="chapter" id="zycie">
+        <h2><span class="num">7.</span> Życie i obrażenia</h2>
+        <p>Poziom życia rozpisany jest na karcie postaci. Każdy Garou ma 7 punktów życia. Kiedy otrzymuje dmg, zaznacza w karcie punkty obrażeń 3 rodzajami obrażeń:</p>
+        <div class="table-wrap">
+          <table class="narrow">
+            <thead><tr><th>Rodzaj</th><th class="c">Znak w karcie</th></tr></thead>
+            <tbody>
+              <tr><td><span class="dmg dmg-b">bashing</span> dmg</td><td class="c"><span class="mark">/</span></td></tr>
+              <tr><td><span class="dmg dmg-l">lethal</span> dmg</td><td class="c"><span class="mark">X</span></td></tr>
+              <tr><td><span class="dmg dmg-a">aggravated</span> dmg</td><td class="c"><span class="mark">*</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>W miarę otrzymywania obrażeń postać otrzymuje debuffy, w miarę jak kratki poziomu życia są zapełniane. Kiedy wszystkie kratki zostaną zapełnione, Garou traci przytomność lub umiera.</p>
+        <p>Otrzymywane obrażenia są kumulatywne. To oznacza, że jeśli Garou już wcześniej otrzymał bashing dmg, który zaznaczył przekreśloną kratką /, po otrzymaniu lethal dmgu musi poprzednie pole przekreślić, aby zmienić wcześniejszy dmg na X, a potem w następnym polu niżej wpisać bashing dmg /.</p>
+        <p class="note">Za każdym razem bashing dmg musi być najniżej. Aggravated dmg jest poważniejszy, więc zawsze musi być na początku, zaraz po nim lethal, a potem bashing. Ta kolejność zawsze musi być utrzymana.</p>
+        <div class="health-demo" aria-label="Przykład kolejności obrażeń na karcie">
+          <span class="box">*</span><span class="box">X</span><span class="box">X</span><span class="box">/</span><span class="box"></span><span class="box"></span><span class="box"></span>
+          <span class="health-caption">aggravated → lethal → bashing → puste kratki</span>
+        </div>
+
+        <section class="rule" id="incapacitated">
+          <h3><span class="num">7.1.</span> Incapacitated state</h3>
+          <p>Stan przed śmiercią postaci. W tym stanie postać gracza jest nieprzytomna.</p>
+          <ul>
+            <li>Jeśli wszystkie kratki dmgu są zapełnione <strong>bashing</strong> dmg, to postać pada na ziemię nieprzytomna, w jakiejkolwiek formie się znajduje, i leczy się z prędkością, na którą pozwala jej obecna forma. Pozostaje nieprzytomna na co najmniej jedną turę. W tej sytuacji gracz może zdecydować, czy pozostaje nieprzytomny i leczy się dalej, czy próbuje się wybudzić: stamina + primal urge, DC 4 + 1 za każdy zapisany punkt życia.</li>
+            <li>Jeśli gracz ma wypełnione punkty życia <strong>lethal</strong> dmgiem, postać pada nieprzytomna i wraca do swojej breed formy. Następny poziom dmgu ją zabije, chyba że użyje rage’u, aby pozostać aktywną. Jeśli nie zostanie bardziej zraniona, regeneruje swoje zdrowie bardzo powoli – 1 pkt na 8&nbsp;h, dopóki nie odzyska przytomności.</li>
+            <li>Jeśli gracz ma wypełnione punkty życia <strong>aggravated</strong> dmgiem, jest blisko śmierci i nie może regenerować życia, chyba że użyje rage’u, aby pozostać aktywnym. Taka postać może umrzeć w kilka sekund.</li>
+          </ul>
+        </section>
+
+        <section class="rule" id="smierc">
+          <h3><span class="num">7.2.</span> Śmierć</h3>
+          <p>Jeśli Garou otrzyma 1 pkt obrażeń lethal albo aggravated, będąc incapacitated, umiera. Garou może też umrzeć od 2 pkt bashing dmgu w tym stanie.</p>
+        </section>
+
+        <section class="rule" id="leczenie">
+          <h3><span class="num">7.3.</span> Healing (leczenie)</h3>
+          <p>Wilkołaki potrafią się leczyć bardzo szybko. Garou mogą wyleczyć lethal i bashing dmg w swoich breed formach, jeśli są lupusem i homidem i są nieprzytomni, w tempie 1 HP na dzień. Nie mogą wtedy nic robić.</p>
+          <p>Leczenie się w trakcie walki jest trudniejsze. Gracz musi rzucać co turę staminę DC&nbsp;8, aby wyleczyć 1 pkt lethal/bashing dmgu. Ten rzut jest refleksyjny, więc nie wymaga użycia rage’u ani multi akcji. Sukces oznacza, że leczy się normalnie, porażka – że nie leczy się wcale.</p>
+          <p class="note">Srebro zawsze zadaje aggravated dmg i nie może być zregenerowane.</p>
+          <p>Oprócz srebra Garou nie mogą się leczyć z dmgu zadanego przez:</p>
+          <ul>
+            <li>ogień – aggravated dmg,</li>
+            <li>promieniowanie – to samo co ogień, ale 2× dłuższe leczenie ran,</li>
+            <li>ataki nadprzyrodzonych istot.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 8. WALKA -->
+      <section class="chapter" id="walka">
+        <h2><span class="num">8.</span> Walka</h2>
+        <p>Są dwa rodzaje walki: dystansowa i na bliski dystans.</p>
+        <p>Na początku każdej walki gracze i przeciwnicy muszą rzucić na inicjatywę, aby ustalić kolejność w ciągu jednej tury.</p>
+        <p class="formula"><strong>Inicjatywa = 1k10 + Wits + Dex</strong></p>
+        <p>W zależności od używanych broni używa się różnych skilli:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rodzaj ataku</th><th>Pula</th></tr></thead>
+            <tbody>
+              <tr><td>Broń palna</td><td class="strong">DEX + Firearms</td></tr>
+              <tr><td>Broń rzucana i łuki</td><td class="strong">DEX + Athletics</td></tr>
+              <tr><td>Broń biała</td><td class="strong">DEX + Melee</td></tr>
+              <tr><td>Większość ataków używających ciężaru ciała, pięści, pazurów i kłów</td><td class="strong">DEX + Brawl, czasami DEX + Athletics</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>DC i obrażenia broni są w tabelach <a href="#bron-biala">broni białej</a> i <a href="#bron-rzucana">rzucanej</a> (niżej) oraz <a href="#bron-dystansowa">broni dystansowej</a> (rozdział 9), a ataków bez broni – w <a href="#manewry">manewrach bitewnych</a>.</p>
+
+        <section class="rule" id="defensywa">
+          <h3><span class="num">8.1.</span> Defensywa</h3>
+          <p>Po wykonaniu udanego ataku każdy gracz i przeciwnik może wykonać jedną z 3 akcji przed otrzymaniem obrażeń. To nie są darmowe akcje – gracz traci turę, jeśli je zrobi.</p>
+          <ul>
+            <li><strong>Unik</strong> – wymaga rzutu DEX + Athletics. DC zależy od dystansu, który postać musi pokonać, oraz natury unikanego ataku: unikanie ciosu pięścią DC 5, unikanie strzału z broni palnej na bliskim dystansie DC 10. Każdy sukces odejmuje od sukcesów trafienia przeciwnika. Unikający musi wyrzucić tyle samo co atakujący.</li>
+            <li><strong>Blokowanie</strong> – użycie części ciała, aby zablokować cios: DEX + Brawl. Nie można blokować strzałów z broni palnej, ale strzały można próbować blokować za pozwoleniem GM-a. DC blokowania zależy od ataku i broni, np. cios pięścią ma DC 5, a kataną DC 8. Tak samo jak z unikaniem, trzeba wyrównać sukcesy blokowania z sukcesami atakującego.</li>
+            <li><strong>Parowanie</strong> – to samo co wyżej, tylko z użyciem broni białej: DEX + Melee.</li>
+          </ul>
+        </section>
+
+        <section class="rule" id="obrazenia">
+          <h3><span class="num">8.2.</span> Zadawanie obrażeń</h3>
+          <p>Kiedy atak zostanie wyprowadzony, atakujący rzuca pulą kości obrażeń przeciwko DC&nbsp;6. Każdy sukces zadaje 1 dmg do życia. Bardzo udane ataki zadają więcej dmgu: za każdy sukces powyżej 1 w rzucie na trafienie dodaje się 1 kość do puli dmgu. Np. 3 sukcesy dodają 2 kości więcej.</p>
+          <ol class="steps">
+            <li>The player has an attack (Dexterity + Brawl / Melee / Firearms) – count the successes.</li>
+            <li>The enemy can dodge (Dexterity + Athletics) – count the successes.</li>
+            <li>Subtract the successes of the dodge from the successes of the attack.</li>
+            <li>Add the excess successes as additional damage dice. The successes are your potential damage.</li>
+            <li>The enemy tries to soak your potential damage. The successes reduce your potential damage.</li>
+            <li>The rest is your real damage.</li>
+          </ol>
+          <p class="note">Success is regular 6 or higher. If you have a 10 and a specialization, you gain two successes. A 1 reduces your successes.</p>
+        </section>
+
+        <section class="rule" id="bron-biala">
+          <h3><span class="num">8.3.</span> Broń biała</h3>
+          <p>Rzut: <strong>DEX + Melee</strong>, DC z tabeli. Pula obrażeń to Siła postaci plus bonus broni.</p>
+          <div class="table-wrap">
+            <table class="weapons">
+              <thead><tr><th>Broń</th><th class="c">DC</th><th>Obrażenia</th><th>Typ</th><th>Ukrycie</th></tr></thead>
+              <tbody>
+                <tr><td>Pałka skórzana (sap)</td><td class="c">4</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>kieszeń</td></tr>
+                <tr><td>Bicz</td><td class="c">6¹</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
+                <tr><td>Kolczasta rękawica</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
+                <tr><td>Rozbita butelka</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span>²</td><td>kieszeń</td></tr>
+                <tr><td>Krzesło</td><td class="c">7</td><td>Str + 2</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
+                <tr><td>Stół³</td><td class="c">8</td><td>Str + 3</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
+                <tr><td>Łańcuch</td><td class="c">5¹</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>kurtka</td></tr>
+                <tr><td>Kij bojowy (laska)</td><td class="c">5</td><td>Str + 1</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
+                <tr><td>Buzdygan</td><td class="c">6</td><td>Str + 2</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Kij bejsbolowy</td><td class="c">5</td><td>Str + 2</td><td><span class="dmg dmg-b">bashing</span></td><td>płaszcz</td></tr>
+                <tr><td>Nabijana pałka</td><td class="c">6</td><td>Str + 2</td><td><span class="dmg dmg-l">lethal</span></td><td>płaszcz</td></tr>
+                <tr><td>Ogromna nabijana maczuga³</td><td class="c">7</td><td>Str + 4</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Nóż</td><td class="c">4</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kieszeń</td></tr>
+                <tr><td>Miecz</td><td class="c">6</td><td>Str + 2</td><td><span class="dmg dmg-l">lethal</span></td><td>płaszcz</td></tr>
+                <tr><td>Klaive⁴</td><td class="c">6</td><td>Str + 2</td><td><span class="dmg dmg-a">aggravated</span></td><td>kurtka</td></tr>
+                <tr><td>Wielki klaive⁴</td><td class="c">7</td><td>Str + 5</td><td><span class="dmg dmg-a">aggravated</span></td><td>płaszcz</td></tr>
+                <tr><td>Miecz dwuręczny³</td><td class="c">7</td><td>Str + 6</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Topór</td><td class="c">7</td><td>Str + 3</td><td><span class="dmg dmg-l">lethal</span></td><td>płaszcz</td></tr>
+                <tr><td>Topór dwuręczny³</td><td class="c">7</td><td>Str + 6</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Broń drzewcowa³</td><td class="c">7</td><td>Str + 3</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Piła łańcuchowa</td><td class="c">8</td><td>Str + 7</td><td><span class="dmg dmg-l">lethal</span>⁵</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footnotes">
+            <p><strong>DC</strong> – normalna trudność użycia broni. <strong>Obrażenia</strong> – liczba kości obrażeń przy użyciu tej broni. <strong>Typ</strong>: bashing / lethal / aggravated. <strong>Ukrycie</strong>: kieszeń, kurtka, płaszcz; „—” = nie da się ukryć.</p>
+            <p>¹ Można jej użyć do oplątania kończyny przeciwnika, DC +1.</p>
+            <p>² Pęka po trzech użyciach.</p>
+            <p>³ Broń dwuręczna, bardzo ciężka – wymaga co najmniej Siły 3.</p>
+            <p>⁴ Broń srebrna – wilkołaki nie mogą soakować tych obrażeń, chyba że są w breed form.</p>
+            <p>⁵ Przy botchu użytkownik rani sam siebie.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="bron-rzucana">
+          <h3><span class="num">8.4.</span> Broń rzucana</h3>
+          <p>Rzut: <strong>DEX + Athletics</strong>, DC z tabeli. Typ obrażeń i ukrycie – jak w tabeli broni białej.</p>
+          <div class="table-wrap">
+            <table class="weapons">
+              <thead><tr><th>Broń</th><th class="c">DC</th><th>Obrażenia</th><th>Typ</th><th>Ukrycie</th></tr></thead>
+              <tbody>
+                <tr><td>Nóż do rzucania</td><td class="c">6</td><td>Str</td><td><span class="dmg dmg-l">lethal</span></td><td>kieszeń</td></tr>
+                <tr><td>Shuriken</td><td class="c">7</td><td>3</td><td><span class="dmg dmg-l">lethal</span></td><td>kieszeń</td></tr>
+                <tr><td>Włócznia</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
+                <tr><td>Kamień</td><td class="c">5</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>różnie</td></tr>
+                <tr><td>Kamień wielkości głowy</td><td class="c">6</td><td>Str + 3</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
+                <tr><td>Tomahawk</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="soak">
+          <h3><span class="num">8.5.</span> Soaking dmgu</h3>
+          <p>Wilkołaki i ludzie mogą spróbować soakować otrzymany dmg. W praktyce sprowadza się to do redukowania dmgu. Wilkołaki mogą soakować każdy dmg. Ludzie – tylko bashing dmg. Przed otrzymaniem dmgu należy rzucić na:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rodzaj obrażeń</th><th>Rzut soak</th></tr></thead>
+              <tbody>
+                <tr><td><span class="dmg dmg-b">bashing</span> dmg</td><td>pula kości równa pkt dmg vs DC 6</td></tr>
+                <tr><td><span class="dmg dmg-l">lethal</span> dmg</td><td>pula kości równa pkt dmg vs DC 6 (bardzo twardzi ludzie DC 8)</td></tr>
+                <tr><td><span class="dmg dmg-a">aggravated</span> dmg</td><td>jeśli ze źródeł innych niż srebro oraz inne słabości – DC 6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="pancerze">
+          <h3><span class="num">8.6.</span> Armor (pancerze)</h3>
+          <p>Armor dodaje do rzutu soak tyle kości, ile wynosi jego ochrona. Kara do Dex odejmuje kości od rzutów opartych na Zręczności.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pancerz</th><th class="c">Ochrona</th><th class="c">Kara do Dex</th></tr></thead>
+              <tbody>
+                <tr><td>Twarda skóra (naturalna)</td><td class="c">1–3</td><td class="c">0</td></tr>
+                <tr><td>Wzmacniane ubranie</td><td class="c">1</td><td class="c">0</td></tr>
+                <tr><td>Kurtka motocyklowa</td><td class="c">1</td><td class="c">1</td></tr>
+                <tr><td>Skórzany prochowiec</td><td class="c">2</td><td class="c">2</td></tr>
+                <tr><td>Płaszcz z niedźwiedziej skóry</td><td class="c">3</td><td class="c">3</td></tr>
+                <tr><td>Stalowy napierśnik</td><td class="c">3</td><td class="c">2</td></tr>
+                <tr><td>Kamizelka kevlarowa</td><td class="c">3</td><td class="c">1</td></tr>
+                <tr><td>Kamizelka przeciwodłamkowa (flak)</td><td class="c">4</td><td class="c">2</td></tr>
+                <tr><td>Strój do tłumienia zamieszek</td><td class="c">5</td><td class="c">3</td></tr>
+                <tr><td>Pokrywa od kosza na śmieci</td><td class="c">2</td><td class="c">brak, ale użycie wymaga rzutu Dex + Melee, DC 6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="statusy">
+          <h3><span class="num">8.7.</span> Status efekty</h3>
+          <ul>
+            <li><strong>Blinding</strong> – postać nie może unikać, parować oraz blokować ataków. Garou mogą spróbować użyć swoich zmysłów, aby to obejść, za pozwoleniem mistrza gry.</li>
+            <li><strong>Knockdown</strong> – powalenie na ziemię; wymaga użycia akcji, aby wstać z ziemi, inaczej postać nie może się ruszyć ani wykonywać akcji wymagających ruchu (traktować ten status jako partially immobilized). 4-nożne stworzenia, jak Lupus i Hispo, mogą wstać z ziemi dopiero w następnej turze.</li>
+            <li><strong>Immobilization</strong> – jeśli postać jest trzymana, sparaliżowana albo niezdolna do ruchu, to każda postać, która ją atakuje, ma zmniejszone DC na atak o 2. Jeśli nie może się ruszać kompletnie, otrzymuje automatycznie dmg.</li>
+            <li><strong>Stunning</strong> – po soak rollu, jeśli postać otrzymuje dmg równy bądź większy niż jej stamina rating, jest ogłuszona i nie może nic zrobić do początku następnej tury.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 9. BROŃ DYSTANSOWA -->
+      <section class="chapter" id="bron-dystansowa">
+        <h2><span class="num">9.</span> Broń dystansowa</h2>
+
+        <section class="rule" id="bron-palna">
+          <h3><span class="num">9.1.</span> Broń palna, łuki i inne</h3>
+          <p>Rzut: <strong>DEX + Firearms</strong>, a dla łuków i kusz <strong>DEX + Athletics</strong>. DC nie zależy od broni, tylko od odległości (patrz <a href="#zasieg">Range</a>). Pula obrażeń to liczba z kolumny „Obr.”.</p>
+          <div class="table-wrap">
+            <table class="weapons firearms">
+              <thead><tr><th>Broń</th><th class="c">Obr.</th><th class="c">Zasięg (jardy)</th><th class="c">Szybkostrz.</th><th class="c">Magazynek</th><th>Ukrycie</th></tr></thead>
+              <tbody>
+                <tr class="group"><th colspan="6" scope="colgroup">Broń palna</th></tr>
+                <tr><td>Rewolwer lekki<small>SW M640 (.38 Special)</small></td><td class="c">4</td><td class="c">12</td><td class="c">3</td><td class="c">6</td><td>kieszeń</td></tr>
+                <tr><td>Rewolwer ciężki<small>Colt Anaconda (.44 Magnum)</small></td><td class="c">6</td><td class="c">35</td><td class="c">2</td><td class="c">6</td><td>kurtka</td></tr>
+                <tr><td>Pistolet półautomatyczny lekki<small>Glock 17 (9 mm)</small></td><td class="c">4</td><td class="c">20</td><td class="c">4</td><td class="c">17+1</td><td>kieszeń</td></tr>
+                <tr><td>Pistolet półautomatyczny ciężki<small>Springfield XDM (.45 ACP)</small></td><td class="c">5</td><td class="c">25</td><td class="c">3</td><td class="c">13+1</td><td>kurtka</td></tr>
+                <tr><td>Karabin<small>Remington M-700 (.30-06)</small></td><td class="c">8</td><td class="c">200</td><td class="c">1</td><td class="c">5+1</td><td>—</td></tr>
+                <tr><td>Pistolet maszynowy mały¹<small>Ingram Mac-10 (9 mm)</small></td><td class="c">4</td><td class="c">25</td><td class="c">3</td><td class="c">30+1</td><td>kurtka</td></tr>
+                <tr><td>Pistolet maszynowy duży<small>HK MP-5 (9 mm)</small></td><td class="c">4</td><td class="c">50</td><td class="c">3</td><td class="c">30+1</td><td>płaszcz</td></tr>
+                <tr><td>Karabin szturmowy¹<small>FN SCAR (5,56 mm)</small></td><td class="c">7</td><td class="c">150</td><td class="c">3</td><td class="c">30+1</td><td>—</td></tr>
+                <tr><td>Obrzyn<small>Winchester Model 24, dwulufowy (kal. 12)</small></td><td class="c">8</td><td class="c">10</td><td class="c">2</td><td class="c">2</td><td>kurtka</td></tr>
+                <tr><td>Strzelba<small>Ithaca M-37 (kal. 12)</small></td><td class="c">8</td><td class="c">20</td><td class="c">1</td><td class="c">5+1</td><td>płaszcz</td></tr>
+                <tr><td>Strzelba półautomatyczna<small>Benelli M4 (kal. 12)</small></td><td class="c">8</td><td class="c">25</td><td class="c">3</td><td class="c">6+1</td><td>płaszcz</td></tr>
+                <tr><td>Strzelba automatyczna¹<small>MPS AA-12 (kal. 12)</small></td><td class="c">8</td><td class="c">50</td><td class="c">auto¹</td><td class="c">32+1</td><td>—</td></tr>
+                <tr class="group"><th colspan="6" scope="colgroup">Łuki i kusze²</th></tr>
+                <tr><td>Łuk krótki</td><td class="c">4</td><td class="c">60</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
+                <tr><td>Łuk myśliwski</td><td class="c">5</td><td class="c">100</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
+                <tr><td>Łuk długi</td><td class="c">5</td><td class="c">120</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
+                <tr><td>Kusza składana (commando)</td><td class="c">3</td><td class="c">20</td><td class="c">1</td><td class="c">1</td><td>kurtka³</td></tr>
+                <tr><td>Kusza</td><td class="c">5</td><td class="c">90</td><td class="c">1</td><td class="c">1</td><td>płaszcz</td></tr>
+                <tr><td>Kusza ciężka</td><td class="c">6</td><td class="c">100</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
+                <tr class="group"><th colspan="6" scope="colgroup">Inne</th></tr>
+                <tr><td>Paralizator (taser)⁴</td><td class="c">5</td><td class="c">5</td><td class="c">1</td><td class="c">1</td><td>kieszeń</td></tr>
+                <tr><td>Gaz łzawiący⁴</td><td class="c">3</td><td class="c">3</td><td class="c">1</td><td class="c">5</td><td>kieszeń</td></tr>
+                <tr><td>Gaz pieprzowy na niedźwiedzie⁴</td><td class="c">4</td><td class="c">3</td><td class="c">1</td><td class="c">3</td><td>kieszeń</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footnotes">
+            <p><strong>Obrażenia</strong>: wszystkie obrażenia od broni palnej, łuków i kusz są lethal.</p>
+            <p><strong>Zasięg</strong>: w podanym zasięgu (w jardach, 1 jard ≈ 0,9 m) DC 6; do podwójnego zasięgu DC 8; do 2 jardów DC 4.</p>
+            <p><strong>Szybkostrzelność</strong>: maksymalna liczba pocisków albo serii 3-strzałowych, które broń może oddać w jednej turze.</p>
+            <p><strong>Magazynek</strong>: maksymalna liczba nabojów. Broń oznaczona „+1” mieści pełny magazynek i nabój w komorze.</p>
+            <p><strong>Ukrycie</strong>: jak w tabeli broni białej.</p>
+            <p>¹ Broń może strzelać ogniem ciągłym (full auto), seriami 3-strzałowymi i ogniem rozproszonym (spray).</p>
+            <p>² Nałożenie i naciągnięcie strzały w łuku to akcja automatyczna; przeładowanie kuszy to dwie akcje automatyczne.</p>
+            <p>³ Składana; rozłożenie zajmuje jedną turę, a załadowanie po rozłożeniu – jedną akcję.</p>
+            <p>⁴ Obrażenia bashing, nie lethal; dodatkowe sukcesy z trafienia nie dodają kości obrażeń. Gaz łzawiący i gaz na niedźwiedzie dodatkowo zmniejszają pule kości celu o 2 na jedną turę za każdy sukces.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="celowanie">
+          <h3><span class="num">9.2.</span> Celowanie</h3>
+          <p>Jeśli postać pozostaje bez ruchu lub bardzo powoli chodzi w trakcie celowania, może dodać 1 kość do puli (do maksimum percepcji postaci). Celownik dodaje 2 kości i ten bonus jest tylko na pojedynczy strzał.</p>
+        </section>
+
+        <section class="rule" id="full-auto">
+          <h3><span class="num">9.3.</span> Strzelanie z broni automatycznej</h3>
+          <p>Strzelanie z full auto dodaje 10 kości do puli rzutu, dodając jeszcze +2 do DC strzału. Postać może użyć full auto, kiedy ma co najmniej połowę amunicji.</p>
+          <p>Trafienia są rozdawane równo pomiędzy cele, chyba że sukcesów jest mniej niż celów.</p>
+        </section>
+
+        <section class="rule" id="burst">
+          <h3><span class="num">9.4.</span> 3 round burst</h3>
+          <p>+3 do puli strzału kosztem +1 do DC trafienia – patrz <a href="#bron-palna">tabelka broni</a>, które bronie mogą strzelać w ten sposób.</p>
+        </section>
+
+        <section class="rule" id="zasieg">
+          <h3><span class="num">9.5.</span> Range (zasięg)</h3>
+          <p>Każda broń ma w tabelce broni wypisane zasięgi.</p>
+          <div class="table-wrap">
+            <table class="narrow">
+              <thead><tr><th>Odległość</th><th class="c">DC</th></tr></thead>
+              <tbody>
+                <tr><td>Point blank</td><td class="c strong">4</td></tr>
+                <tr><td>Średni zasięg (zasięg broni)</td><td class="c strong">6</td></tr>
+                <tr><td>Do podwójnej odległości zasięgu</td><td class="c strong">8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule" id="przeladowanie">
+          <h3><span class="num">9.6.</span> Przeładowanie broni</h3>
+          <p>Broń automatyczna może być przeładowana w ciągu jednej tury przy pomocy akcji. Ta broń może być dalej wystrzelona w tej samej turze, ale strzelający dostaje −2 do trafienia.</p>
+          <p>Rewolwer musi być przeładowywany przez całą jedną turę, chyba że ma speedloader – rage nie może tego przyspieszyć. Jeśli postać nie ma punktu w firearms albo kiedy jest trudna sytuacja, np. szarżujący przeciwnik, postać musi zrobić rzut DEX + Firearms, DC 6.</p>
+        </section>
+
+        <section class="rule" id="oslony">
+          <h3><span class="num">9.7.</span> Osłony i ruch (cover and movement)</h3>
+          <p>Nawet wilkołaki nie chcą oberwać kulą. Kiedy w powietrzu świszczą pociski, każdy rozsądny walczący korzysta z osłony albo szybkości, żeby uniknąć trafienia. Problem z osłoną polega na tym, że nie da się trafić czegoś, czego się nie widzi – żeby wycelować i strzelić, trzeba się choć trochę wychylić i wystawić na ostrzał przeciwnika.</p>
+          <p>Osłona podnosi trudność trafienia celu – im lepiej postać jest osłonięta, tym trudniej ją trafić. Z drugiej strony z niektórych pozycji trudniej się strzela, tak samo jak w ruchu – w obu przypadkach strzelający też dostaje karę do DC swoich strzałów.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Osłona / sytuacja</th><th class="c">Trudność trafienia celu</th><th class="c">Kara dla strzelającego z tej pozycji</th></tr></thead>
+              <tbody>
+                <tr><td>Leżenie płasko</td><td class="c">+1</td><td class="c">0</td></tr>
+                <tr><td>Cel w ruchu</td><td class="c">+1</td><td class="c">+1</td></tr>
+                <tr><td>Za murem</td><td class="c">+2</td><td class="c">+1</td></tr>
+                <tr><td>Wystaje tylko głowa</td><td class="c">+3</td><td class="c">+2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 10. MANEWRY BITEWNE -->
+      <section class="chapter" id="manewry">
+        <h2><span class="num">10.</span> Manewry bitewne</h2>
+        <p>Każdy manewr ma podane formy, w których można go użyć, pulę i DC rzutu, obrażenia oraz liczbę akcji.</p>
+        <div class="form-filter" role="group" aria-label="Pokaż manewry dla formy">
+          <span class="form-filter-label">Forma:</span>
+          <button type="button" class="chip is-active" data-form="all" aria-pressed="true">Wszystkie</button>
+          <button type="button" class="chip" data-form="homid" aria-pressed="false">Homid</button>
+          <button type="button" class="chip" data-form="glabro" aria-pressed="false">Glabro</button>
+          <button type="button" class="chip" data-form="crinos" aria-pressed="false">Crinos</button>
+          <button type="button" class="chip" data-form="hispo" aria-pressed="false">Hispo</button>
+          <button type="button" class="chip" data-form="lupus" aria-pressed="false">Lupus</button>
+        </div>
+
+        <section class="rule moves" id="manewry-podstawowe">
+          <h3><span class="num">10.1.</span> Podstawowe</h3>
+          <div class="move-grid">
+            <article class="move" id="bite" data-forms="crinos hispo lupus">
+              <h4>Bite</h4>
+              <p class="forms">Formy: Crinos, Hispo, Lupus</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 5</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 1, <span class="dmg dmg-a">aggravated</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="claw" data-forms="crinos hispo glabro lupus">
+              <h4>Claw</h4>
+              <p class="forms">Formy: Crinos, Hispo, Glabro, Lupus</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 1 – <span class="dmg dmg-a">aggravated</span> dla Crinos i Hispo, dla reszty <span class="dmg dmg-b">bashing</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="disarm" data-forms="homid glabro crinos">
+              <h4>Disarm</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Atakujący używa swojej broni, aby rozbroić przeciwnika: Dex + Melee, DC broni z tabelki +1.</p>
+              <p>Rozbrojenie bez broni: Dex + Brawl, DC 8 oraz −1 do puli kości ataku.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Melee (DC broni +1) / Dex + Brawl (DC 8)</dd></div>
+                <div><dt>Obrażenia</dt><dd>zależy od formy</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="flank" data-forms="homid glabro crinos hispo lupus">
+              <h4>Flank or rear attack</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>normalny rzut, DC −1 za flankowanie / −2 od tyłu</dd></div>
+                <div><dt>Obrażenia</dt><dd>zależy</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="grapple" data-forms="homid glabro crinos">
+              <h4>Grapple</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Zmiażdżenie lub immobilize: Str + Brawl, DC 6.</p>
+              <p>Miażdżenie wymaga rzutu na Str i dmg jest zadawany na początku tury przeciwnika; w obydwu przypadkach przeciwnik musi spróbować się wyrwać.</p>
+              <p>Aby się wyrwać: resisted Str + Brawl. Można też odwrócić grapple, mając 2 sukcesy więcej od chwytającego. Zwinne postacie mogą użyć Dex.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Str + Brawl, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>zależy od Str albo brak</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="kick" data-forms="homid glabro crinos">
+              <h4>Kick</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Kopnięcie posuwa przeciwnika do tyłu.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 7</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 1</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="punch" data-forms="homid glabro crinos">
+              <h4>Punch</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str, w zależności od formy</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="sweep" data-forms="homid glabro crinos hispo lupus">
+              <h4>Sweep</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Brawl albo Melee. Każda forma może powalić przeciwnika.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl/Melee, DC 8</dd></div>
+                <div><dt>Obrażenia</dt><dd>brak</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="tackle" data-forms="homid glabro crinos hispo lupus">
+              <h4>Tackle</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Wymaga 2 jardów rozbiegu.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 7 vs Dex + Athletics, DC 6 dla broniącego się</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str, <span class="dmg dmg-b">bashing</span> albo <span class="dmg dmg-l">lethal</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="rule moves" id="brudna-walka">
+          <h3><span class="num">10.2.</span> Brudna walka</h3>
+          <p class="note">Wymagania: Brawl 3 albo background w self-defense.</p>
+          <div class="move-grid">
+            <article class="move" id="blinding" data-forms="homid glabro crinos">
+              <h4>Blinding</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Rzucenie piaskiem lub chemikaliami, cios w oczy pazurem bądź ręką.</p>
+              <p>Normalnie zadaje tylko bashing dmg, ale jeśli to bardzo dobry cios bronią bądź pazurem lub kwasem – lethal dmg. W takich przypadkach 5 sukcesów = permanentne uszkodzenie wzroku.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Subterfuge, DC 9</dd></div>
+                <div><dt>Obrażenia</dt><dd><span class="dmg dmg-b">bashing</span> / <span class="dmg dmg-l">lethal</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="body-slam" data-forms="homid glabro crinos">
+              <h4>Body slam</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Wymaga udanego grapple.</p>
+              <p>Jeśli przeciwnik się nie uwolnił, na początku swojej tury możesz pchnąć lub rzucić przeciwnika w cokolwiek, w co celujesz. Zazwyczaj bashing dmg, chyba że w bolesną powierzchnię – wtedy lethal dmg.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 2</dd></div>
+                <div><dt>Akcje</dt><dd>2</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="curbstomp" data-forms="homid glabro crinos">
+              <h4>Curbstomp</h4>
+              <p class="forms">Formy: Homid, Glabro, Crinos</p>
+              <p>Wymaga, by przeciwnik był stunned albo immobilized.</p>
+              <p>Wymaga 2 tur. W pierwszej kładzie się przeciwnika w pozycji, a w następnej turze się go wdeptuje.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Str + Brawl, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 2</dd></div>
+                <div><dt>Akcje</dt><dd>2</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="low-blow" data-forms="homid glabro crinos hispo lupus">
+              <h4>Low blow</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Celujesz poniżej pasa lub w inne wrażliwe części ciała. Cel jest zestunowany na turę za każdy 1 pkt straconego życia po soak rollu.</p>
+              <p>Cel może uniknąć stuna po rzucie na staminę, DC 8.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 7</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + stun; różny dmg zależnie od formy lub broni</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="pistol-whip" data-forms="homid glabro">
+              <h4>Pistol whip</h4>
+              <p class="forms">Formy: Homid, Glabro</p>
+              <p>Używając broni lub innego obiektu pod ręką. Cel jest zestunowany na 1 turę, chyba że zda rzut na staminę, DC 8.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Melee, DC 7</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 2, <span class="dmg dmg-l">lethal</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="rule moves" id="manewry-specjalne">
+          <h3><span class="num">10.3.</span> Specjalne manewry</h3>
+          <p class="note">Trzeba je nabyć, ucząc się ich, lub na początku z jednym wybranym.</p>
+          <div class="move-grid">
+            <article class="move" id="evasive-action" data-forms="homid glabro crinos hispo lupus">
+              <h4>Evasive action</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Działa jak akcja Dodge – każdy sukces odbiera sukcesy przeciwnika. Na początku kolejnej tury możesz zaatakować przeciwnika z DC −1.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Wits + Athletics, DC 6</dd></div>
+                <div><dt>Obrażenia</dt><dd>brak</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="hamstring" data-forms="crinos hispo lupus homid">
+              <h4>Hamstring</h4>
+              <p class="forms">Formy: Crinos, Hispo, Lupus, Homid</p>
+              <p>Wgryzasz się w nogę przeciwnika, rozrywając ścięgna.</p>
+              <p>Dwunożny cel: knockdown i ciężko mu się podnieść (Dex + Athletics, DC 8), +¼ ruchu bazowego.</p>
+              <p>Wielonożny cel: ½ ruchu (musi zrobić rzut Dex + Athletics, DC 7).</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 8 (bronią: Dex + Melee, DC 9)</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + cripple – <span class="dmg dmg-a">aggravated</span> w Crinos i Hispo, reszta <span class="dmg dmg-l">lethal</span></dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="jaw-lock" data-forms="crinos hispo lupus">
+              <h4>Jaw lock</h4>
+              <p class="forms">Formy: Crinos, Hispo, Lupus</p>
+              <p>Trzymasz w ścisku gardło przeciwnika.</p>
+              <p>Tylko gdy przeciwnik jest w knockdownie albo stunie.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 6 vs Str + Athletics, DC 8</dd></div>
+                <div><dt>Obrażenia</dt><dd>—</dd></div>
+                <div><dt>Akcje</dt><dd>—</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="leaping-rake" data-forms="crinos homid glabro">
+              <h4>Leaping rake</h4>
+              <p class="forms">Formy: Crinos, Homid, Glabro</p>
+              <p>Atak w powietrzu, którym można się jednocześnie przemieścić.</p>
+              <p>Najpierw Dex + Athletics (DC zależne od dystansu). Jeśli rzut zostanie zdany, to wtedy Dex + Brawl, DC 8, jeśli bez broni.</p>
+              <p>Homid i Glabro mogą spróbować z bronią: Dex + Melee, DC 8.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Athletics, potem Dex + Brawl/Melee, DC 8</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str + 1</dd></div>
+                <div><dt>Akcje</dt><dd>2</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="taunt" data-forms="homid glabro crinos hispo lupus">
+              <h4>Taunt</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Manipulation + Intimidation vs nie-Garou (DC: Wits przeciwnika + 4).</p>
+              <p>Manipulation + Expression vs Garou (DC: Wits przeciwnika + 4).</p>
+              <p>Ta taktyka może być użyta przez całą drużynę.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Manipulation + Intimidation / Expression, DC = Wits przeciwnika + 4</dd></div>
+                <div><dt>Obrażenia</dt><dd>brak</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+            <article class="move" id="wishbone" data-forms="homid glabro crinos hispo lupus">
+              <h4>Wishbone</h4>
+              <p class="forms">Formy: wszystkie</p>
+              <p>Wilkołak używa swojej siły, aby rozerwać przeciwnika albo go przestraszyć.</p>
+              <p>Dex + Brawl dla każdego uczestnika, DC 6 (−1 za każdego Garou w interakcji). Po sukcesie można pociągnąć.</p>
+              <p>Używając siły – dmg lethal. Używając zębów – aggravated. Jeśli ktokolwiek wyrzuci 3 sukcesy na dmg, odrywasz kończynę.</p>
+              <dl class="stats">
+                <div><dt>Rzut</dt><dd>Dex + Brawl, DC 6 (−1 za każdego Garou)</dd></div>
+                <div><dt>Obrażenia</dt><dd>Str – indywidualna siła każdego uczestnika</dd></div>
+                <div><dt>Akcje</dt><dd>1</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <p>Streszczenie zasad przygotowane przez mistrza gry na potrzeby naszej kroniki. To nieoficjalny materiał fanowski, niezwiązany z wydawcą gry.</p>
+        <p><em>Werewolf: The Apocalypse</em> i <em>World of Darkness</em> są znakami towarowymi Paradox Interactive AB.</p>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="bottombar" aria-label="Nawigacja">
+    <button class="bb-btn" id="toc-open" type="button" aria-controls="toc" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Spis</span>
+    </button>
+    <p class="bb-where" id="where" aria-live="off">Początek</p>
+    <button class="bb-btn" id="to-top" type="button" aria-label="Do góry">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+    </button>
+  </nav>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="toc" aria-label="Spis treści" aria-hidden="true">
+    <div class="sheet-head">
+      <span class="sheet-grip" aria-hidden="true"></span>
+      <p class="sheet-title">Spis treści</p>
+      <button class="sheet-close" id="toc-close" type="button" aria-label="Zamknij spis">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ol class="toc-list" id="toc-list"></ol>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
