@@ -424,14 +424,35 @@ td small { display: block; color: var(--label); font-size: 11px; margin-top: 2px
   top: calc(var(--topbar-h) + var(--safe-t));
   z-index: 10;
   margin: 12px calc(var(--pad) * -1) 0;
-  padding: 10px var(--pad);
+  padding: 8px var(--pad) 10px;
   background: rgba(5, 5, 5, 0.95);
   border-bottom: 1px solid var(--line);
+}
+.form-filter-title {
+  margin: 0 0 6px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.form-filter-title::before {
+  content: "10.";
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--red);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.form-filter-chips {
   display: flex; gap: 8px; align-items: center;
   overflow-x: auto;
   scrollbar-width: none;
 }
-.form-filter::-webkit-scrollbar { display: none; }
+.form-filter-chips::-webkit-scrollbar { display: none; }
 .form-filter-label { flex: none; margin-right: 2px; }
 
 .chip {
@@ -448,6 +469,8 @@ td small { display: block; color: var(--label); font-size: 11px; margin-top: 2px
 .chip.is-active { color: var(--bg); background: var(--text); border-color: var(--text); }
 
 .rule.moves { background: none; border: 0; padding: 0; }
+/* skok ze spisu: nie chowaj nagłówka pod przyklejonym filtrem form */
+#manewry .rule, #manewry .move { scroll-margin-top: 88px; }
 .rule.moves > h3 { margin-top: 8px; }
 
 .move-grid { display: grid; gap: 10px; }

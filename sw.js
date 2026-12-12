@@ -1,6 +1,6 @@
 /* Service worker: strona działa offline po pierwszym otwarciu.
    Po zmianie treści podbij VERSION, żeby telefony pobrały nową wersję. */
-const VERSION = 'w20-v2';
+const VERSION = 'w20-v3';
 const ASSETS = [
   './',
   'index.html',
