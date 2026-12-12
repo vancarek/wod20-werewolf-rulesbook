@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -25,8 +25,8 @@
   <header class="topbar">
     <a class="brand" href="#top">W20 <span class="brand-sub">Zasady</span></a>
     <button class="wake-btn" id="wake-btn" type="button" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M5 12H3m18 0h-2M6.3 6.3 4.9 4.9m14.2 14.2-1.4-1.4m0-11.4 1.4-1.4M4.9 19.1l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
-      <span class="wake-label">Nie gaś</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><rect class="wake-screen" x="8.5" y="5.5" width="7" height="10" rx="0.5"/></svg>
+      <span>Nie gaś ekranu</span>
     </button>
   </header>
 
@@ -48,8 +48,6 @@
           <li><a href="#manewry">Manewry</a></li>
         </ul>
       </section>
-
-      <p class="no-results" id="no-results" hidden>Nic nie znaleziono. Spróbuj innego słowa, np. <em>soak</em>, <em>frenzy</em> albo <em>DC</em>.</p>
 
       <!-- 1. CZAS -->
       <section class="chapter" id="czas">
@@ -305,7 +303,7 @@
         <p class="note">Za każdym razem bashing dmg musi być najniżej. Aggravated dmg jest poważniejszy, więc zawsze musi być na początku, zaraz po nim lethal, a potem bashing. Ta kolejność zawsze musi być utrzymana.</p>
         <div class="health-demo" aria-label="Przykład kolejności obrażeń na karcie">
           <span class="box">*</span><span class="box">X</span><span class="box">X</span><span class="box">/</span><span class="box"></span><span class="box"></span><span class="box"></span>
-          <span class="health-caption">aggravated → lethal → bashing → puste kratki</span>
+          <span class="health-caption">kolejność: aggravated, lethal, bashing, puste kratki</span>
         </div>
 
         <section class="rule" id="incapacitated">
@@ -389,12 +387,12 @@
               <thead><tr><th>Broń</th><th class="c">DC</th><th>Obrażenia</th><th>Typ</th><th>Ukrycie</th></tr></thead>
               <tbody>
                 <tr><td>Pałka skórzana (sap)</td><td class="c">4</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>kieszeń</td></tr>
-                <tr><td>Bicz</td><td class="c">6¹</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
+                <tr><td>Bicz¹</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
                 <tr><td>Kolczasta rękawica</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kurtka</td></tr>
-                <tr><td>Rozbita butelka</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span>²</td><td>kieszeń</td></tr>
+                <tr><td>Rozbita butelka²</td><td class="c">6</td><td>Str + 1</td><td><span class="dmg dmg-l">lethal</span></td><td>kieszeń</td></tr>
                 <tr><td>Krzesło</td><td class="c">7</td><td>Str + 2</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
                 <tr><td>Stół³</td><td class="c">8</td><td>Str + 3</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
-                <tr><td>Łańcuch</td><td class="c">5¹</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>kurtka</td></tr>
+                <tr><td>Łańcuch¹</td><td class="c">5</td><td>Str</td><td><span class="dmg dmg-b">bashing</span></td><td>kurtka</td></tr>
                 <tr><td>Kij bojowy (laska)</td><td class="c">5</td><td>Str + 1</td><td><span class="dmg dmg-b">bashing</span></td><td>—</td></tr>
                 <tr><td>Buzdygan</td><td class="c">6</td><td>Str + 2</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
                 <tr><td>Kij bejsbolowy</td><td class="c">5</td><td>Str + 2</td><td><span class="dmg dmg-b">bashing</span></td><td>płaszcz</td></tr>
@@ -408,7 +406,7 @@
                 <tr><td>Topór</td><td class="c">7</td><td>Str + 3</td><td><span class="dmg dmg-l">lethal</span></td><td>płaszcz</td></tr>
                 <tr><td>Topór dwuręczny³</td><td class="c">7</td><td>Str + 6</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
                 <tr><td>Broń drzewcowa³</td><td class="c">7</td><td>Str + 3</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
-                <tr><td>Piła łańcuchowa</td><td class="c">8</td><td>Str + 7</td><td><span class="dmg dmg-l">lethal</span>⁵</td><td>—</td></tr>
+                <tr><td>Piła łańcuchowa⁵</td><td class="c">8</td><td>Str + 7</td><td><span class="dmg dmg-l">lethal</span></td><td>—</td></tr>
               </tbody>
             </table>
           </div>
@@ -511,12 +509,12 @@
                 <tr><td>Obrzyn<small>Winchester Model 24, dwulufowy (kal. 12)</small></td><td class="c">8</td><td class="c">10</td><td class="c">2</td><td class="c">2</td><td>kurtka</td></tr>
                 <tr><td>Strzelba<small>Ithaca M-37 (kal. 12)</small></td><td class="c">8</td><td class="c">20</td><td class="c">1</td><td class="c">5+1</td><td>płaszcz</td></tr>
                 <tr><td>Strzelba półautomatyczna<small>Benelli M4 (kal. 12)</small></td><td class="c">8</td><td class="c">25</td><td class="c">3</td><td class="c">6+1</td><td>płaszcz</td></tr>
-                <tr><td>Strzelba automatyczna¹<small>MPS AA-12 (kal. 12)</small></td><td class="c">8</td><td class="c">50</td><td class="c">auto¹</td><td class="c">32+1</td><td>—</td></tr>
+                <tr><td>Strzelba automatyczna¹<small>MPS AA-12 (kal. 12)</small></td><td class="c">8</td><td class="c">50</td><td class="c">auto</td><td class="c">32+1</td><td>—</td></tr>
                 <tr class="group"><th colspan="6" scope="colgroup">Łuki i kusze²</th></tr>
                 <tr><td>Łuk krótki</td><td class="c">4</td><td class="c">60</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
                 <tr><td>Łuk myśliwski</td><td class="c">5</td><td class="c">100</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
                 <tr><td>Łuk długi</td><td class="c">5</td><td class="c">120</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
-                <tr><td>Kusza składana (commando)</td><td class="c">3</td><td class="c">20</td><td class="c">1</td><td class="c">1</td><td>kurtka³</td></tr>
+                <tr><td>Kusza składana (commando)³</td><td class="c">3</td><td class="c">20</td><td class="c">1</td><td class="c">1</td><td>kurtka</td></tr>
                 <tr><td>Kusza</td><td class="c">5</td><td class="c">90</td><td class="c">1</td><td class="c">1</td><td>płaszcz</td></tr>
                 <tr><td>Kusza ciężka</td><td class="c">6</td><td class="c">100</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
                 <tr class="group"><th colspan="6" scope="colgroup">Inne</th></tr>
@@ -851,22 +849,33 @@
     </main>
   </div>
 
-  <div class="bottombar">
-    <div class="search" role="search">
+  <nav class="bottombar" aria-label="Nawigacja">
+    <button class="bb-btn" id="toc-open" type="button" aria-label="Spis treści" aria-controls="toc" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <p class="bb-where" id="where" aria-live="off">Początek</p>
+    <button class="bb-btn" id="search-open" type="button" aria-label="Szukaj w zasadach" aria-haspopup="dialog" aria-controls="search-dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Szukaj: soak, frenzy, DC…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj w zasadach">
+    </button>
+  </nav>
+
+  <button class="bb-btn to-top" id="to-top" type="button" aria-label="Do góry">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Szukaj w zasadach">
+    <div class="sd-head">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Szukaj: soak, frenzy, DC…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj w zasadach" aria-controls="search-results">
+      </div>
+      <button class="sd-close" id="search-close" type="button" aria-label="Zamknij wyszukiwanie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-    <nav class="bb-nav" aria-label="Nawigacja">
-      <button class="bb-btn" id="toc-open" type="button" aria-controls="toc" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span>Spis</span>
-      </button>
-      <p class="bb-where" id="where" aria-live="off">Początek</p>
-      <button class="bb-btn" id="to-top" type="button" aria-label="Do góry">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
-      </button>
-    </nav>
-  </div>
+    <p class="sd-status" id="search-status" aria-live="polite">Wpisz co najmniej 2 znaki. Polskie litery nie są potrzebne: „zycie” znajdzie „życie”.</p>
+    <ol class="sd-results" id="search-results"></ol>
+  </dialog>
 
   <div class="scrim" id="scrim" hidden></div>
   <section class="sheet" id="toc" aria-label="Spis treści" aria-hidden="true">
@@ -880,6 +889,6 @@
     <ol class="toc-list" id="toc-list"></ol>
   </section>
 
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
