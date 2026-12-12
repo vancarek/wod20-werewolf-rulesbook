@@ -1,7 +1,7 @@
 /* Service worker: strona działa offline po pierwszym otwarciu.
    Po każdej zmianie strony podbij V tutaj ORAZ "?v=" przy style.css
    i app.js w index.html (ta sama liczba), żeby telefony pobrały nową wersję. */
-const V = '6';
+const V = '7';
 const VERSION = 'w20-v' + V;
 const PAGE = 'index.html';
 const ASSETS = [
